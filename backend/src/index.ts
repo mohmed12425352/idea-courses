@@ -653,9 +653,9 @@ async function bootstrap() {
                 attachment_url: canWatch ? l.attachment_url : "",
                 is_free_preview: l.is_free_preview,
                 order_index: l.order_index,
-                // Never leak YouTube video ID for locked lessons to un-enrolled students!
+                // Never leak YouTube video ID or stream URL for locked lessons to un-enrolled students!
                 youtube_video_id: canWatch ? l.youtube_video_id : "",
-                youtube_url: isAdmin ? l.youtube_url : "",
+                youtube_url: canWatch ? l.youtube_url : "",
                 pdf_url: canWatch ? l.pdf_url : null,
                 app_download_url: canWatch ? l.app_download_url : null,
                 resource_links: canWatch ? l.resource_links : null,

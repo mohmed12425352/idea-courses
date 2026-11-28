@@ -776,12 +776,12 @@ export function StudentWorkspace({
                         }}
                         onEnded={handleMarkLessonComplete}
                       />
-                    ) : (activeLesson.youtube_video_id?.startsWith("bunny:") || activeLesson.attachment_url) ? (
+                    ) : (activeLesson.youtube_video_id?.startsWith("bunny:") || activeLesson.attachment_url || activeLesson.youtube_url) ? (
                       <div className="relative aspect-video rounded-2xl overflow-hidden bg-black border border-violet-500/30 shadow-2xl">
-                        {activeLesson.attachment_url?.includes(".mp4") || activeLesson.attachment_url?.includes("r2.dev") ? (
+                        {(activeLesson.youtube_url?.includes("r2.dev") || activeLesson.youtube_url?.includes(".mp4") || activeLesson.attachment_url?.includes(".mp4") || activeLesson.attachment_url?.includes("r2.dev")) ? (
                           <video
                             key={activeLesson.id}
-                            src={activeLesson.attachment_url}
+                            src={activeLesson.youtube_url || activeLesson.attachment_url}
                             controls
                             controlsList="nodownload"
                             onContextMenu={(e) => e.preventDefault()}
@@ -792,7 +792,8 @@ export function StudentWorkspace({
                           <iframe
                             src={
                               activeLesson.attachment_url ||
-                              `https://iframe.mediadelivery.net/embed/${activeLesson.youtube_video_id.replace("bunny:", "").replace(":", "/")}`
+                              activeLesson.youtube_url ||
+                              `https://iframe.mediadelivery.net/embed/${activeLesson.youtube_video_id?.replace("bunny:", "").replace(":", "/")}`
                             }
                             className="w-full h-full border-0"
                             allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
