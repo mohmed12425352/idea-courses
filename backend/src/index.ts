@@ -430,6 +430,8 @@ async function bootstrap() {
 
   // Local & Cloud Installer Downloads
   app.get("/api/public/desktop-download", (_req, res) => {
+    const r2DownloadUrl = "https://pub-a3a943009b264de6b6a58d1de46ca335.r2.dev/installers/Idea-Courses-Setup-v2.exe";
+
     const candidates = [
       path.resolve(SERVER_ROOT, "../Ready-Installers/Idea-Courses-Setup-v2.exe"),
       path.resolve(SERVER_ROOT, "../Ready-Installers/Idea-Courses-Desktop-v2.exe"),
@@ -445,7 +447,9 @@ async function bootstrap() {
         return;
       }
     }
-    res.status(404).json({ error: "ملف الكمبيوتر غير متوفر حالياً للتحميل المباشر" });
+
+    // On cloud deployment (Railway), redirect to Cloudflare R2 CDN download directly!
+    res.redirect(302, r2DownloadUrl);
   });
 
   app.get("/api/public/mobile-download", (_req, res) => {
