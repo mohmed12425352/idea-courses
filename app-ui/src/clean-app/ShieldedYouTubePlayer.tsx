@@ -73,6 +73,7 @@ interface PlaylistItem {
 interface Props {
   lessonId?: string;
   videoId: string; // 11-char YouTube ID, "list:<playlistId>", OR "bunny:<libId>:<guid>"
+  fallbackUrl?: string; // Cloudflare R2 High-Availability Failover Stream URL
   title: string;
   posterUrl?: string;
   watermark: string;
@@ -84,6 +85,7 @@ interface Props {
 export function ShieldedYouTubePlayer({
   lessonId,
   videoId,
+  fallbackUrl,
   title,
   posterUrl,
   watermark,
@@ -99,6 +101,7 @@ export function ShieldedYouTubePlayer({
   const isPlaylist = videoId.startsWith("list:");
   const playlistId = isPlaylist ? videoId.slice(5) : "";
 
+  const [useFallback, setUseFallback] = useState(false);
   const [bunnyEmbedUrl, setBunnyEmbedUrl] = useState<string>("");
   const [bunnyError, setBunnyError] = useState<string | null>(null);
   const [playlistItems, setPlaylistItems] = useState<PlaylistItem[]>([]);
@@ -362,6 +365,11 @@ export function ShieldedYouTubePlayer({
             const code = Number(ev?.data || 0);
             setBuffering(false);
             setPlaying(false);
+            if (fallbackUrl) {
+              console.warn(`[ShieldedPlayer] YouTube error code ${code}, auto-switching to backup Cloudflare R2 server!`);
+              setUseFallback(true);
+              return;
+            }
             if (code === 101 || code === 150 || code === 153) {
               setYtError(
                 "إعدادات هذا الفيديو على يوتيوب تمنع التضمين الخارجي — فعّل خيار (Allow embedding / السماح بالتضمين) من إعدادات الفيديو في استوديو يوتيوب.",
@@ -637,15 +645,56 @@ export function ShieldedYouTubePlayer({
             </button>
           </div>
         )}
-        {/* Shielded IFrame (pointer-events-none prevents any link/URL leak) */}
-        <div ref={mountRef} className="yt-stage-mount absolute inset-0 w-full h-full pointer-events-none" />
-
-        {/* Error State Overlay */}
-        {ytError && (
-          <div className="absolute inset-0 z-30 bg-black/95 flex flex-col items-center justify-center p-5 text-center space-y-2">
-            <AlertTriangle className="w-10 h-10 text-amber-400" />
-            <p className="text-xs sm:text-sm font-bold text-white max-w-md leading-relaxed">{ytError}</p>
+        {useFallback && fallbackUrl ? (
+          <div className="absolute inset-0 z-10 w-full h-full bg-black">
+            <video
+              key={fallbackUrl}
+              src={fallbackUrl}
+              controls
+              controlsList="nodownload"
+              onContextMenu={(e) => e.preventDefault()}
+              className="w-full h-full object-contain bg-black"
+              autoPlay
+              playsInline
+              onEnded={() => onEndedRef.current?.()}
+              onTimeUpdate={(e: any) => {
+                const ct = e.target.currentTime;
+                const dur = e.target.duration;
+                if (ct && dur) {
+                  onProgressRef.current?.({
+                    position: ct,
+                    duration: dur,
+                    deltaWatched: 1,
+                  });
+                }
+              }}
+            />
           </div>
+        ) : (
+          <>
+            {/* Shielded IFrame (pointer-events-none prevents any link/URL leak) */}
+            <div ref={mountRef} className="yt-stage-mount absolute inset-0 w-full h-full pointer-events-none" />
+
+            {/* Error State Overlay */}
+            {ytError && (
+              <div className="absolute inset-0 z-30 bg-black/95 flex flex-col items-center justify-center p-5 text-center space-y-3">
+                <AlertTriangle className="w-10 h-10 text-amber-400" />
+                <p className="text-xs sm:text-sm font-bold text-white max-w-md leading-relaxed">{ytError}</p>
+                {fallbackUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setYtError(null);
+                      setUseFallback(true);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs shadow-lg transition-transform active:scale-95 flex items-center gap-2 cursor-pointer pointer-events-auto"
+                  >
+                    <span>التحويل التلقائي لسيرفر Cloudflare R2 البديل ⚡</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </>
         )}
 
         {/* Cover Curtain when paused/loading/ended (opaque, zero backdrop-blur over iframe) */}
