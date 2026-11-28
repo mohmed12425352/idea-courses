@@ -465,6 +465,29 @@ async function bootstrap() {
     res.status(404).json({ error: "ملف الموبايل غير متوفر حالياً للتحميل المباشر" });
   });
 
+  async function syncPreactivatedEnrollments(userId: string, email: string) {
+    try {
+      const cleanEmail = email.trim().toLowerCase();
+      const pre = await dbQuery(
+        `SELECT course_id FROM app_preactivated_enrollments WHERE LOWER(email) = $1`,
+        [cleanEmail],
+      );
+      if (pre.rows.length > 0) {
+        for (const row of pre.rows) {
+          await dbQuery(
+            `INSERT INTO app_enrollments (user_id, course_id, source)
+             VALUES ($1, $2, 'platform_migration')
+             ON CONFLICT (user_id, course_id) DO NOTHING`,
+            [userId, row.course_id],
+          );
+        }
+        broadcastEvent("enrollments_changed", { userId });
+      }
+    } catch (err) {
+      console.error("[preactivated] Auto-enrollment error:", err);
+    }
+  }
+
   // 2. Auth Routes (Register, Login, Me + Hardware Device Enforcement)
   app.post("/api/auth/register", async (req, res) => {
     try {
@@ -504,6 +527,8 @@ async function bootstrap() {
           [user.id, deviceId, platform, deviceLabel, hwShort],
         );
       }
+
+      await syncPreactivatedEnrollments(user.id, user.email);
 
       broadcastEvent("users_changed", { userId: user.id });
       const token = signToken(user);
@@ -571,6 +596,8 @@ async function bootstrap() {
         platform,
         user.id,
       ]);
+
+      await syncPreactivatedEnrollments(user.id, user.email);
 
       const safeUser = {
         id: user.id,
