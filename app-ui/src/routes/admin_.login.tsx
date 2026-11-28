@@ -89,7 +89,7 @@ function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@edunova.eg"
+                  placeholder="mohmedshalaby@gmail.com"
                   className="w-full h-11 px-4 pl-10 text-right bg-white/[0.06] text-white placeholder-white/35 rounded-xl text-sm border border-white/10 focus:border-[#e50914] outline-none transition-all"
                 />
                 <Mail className="w-4 h-4 text-white/40 absolute left-3.5 top-3.5 pointer-events-none" />
