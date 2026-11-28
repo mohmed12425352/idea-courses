@@ -974,7 +974,7 @@ export function StudentWorkspace({
                       </div>
 
                       <div className="space-y-1.5">
-                        {(sec.lessons || []).map((l: any) => {
+                        {(sec.lessons || []).map((l: any, lIdx: number) => {
                           const isCurrent = activeLesson?.id === l.id;
                           const unlocked = activeCourse.is_enrolled || l.is_free_preview;
                           const done = Boolean(l.progress?.is_completed);
@@ -999,7 +999,10 @@ export function StudentWorkspace({
                                   <Lock className="w-4 h-4 text-slate-500 shrink-0" />
                                 )}
                                 <div className="min-w-0">
-                                  <div className="text-xs font-bold truncate">{l.title}</div>
+                                  <div className="text-xs font-bold truncate">
+                                    <span className="text-amber-400 font-mono text-[11px] ml-1.5">{lIdx + 1}.</span>
+                                    {l.title}
+                                  </div>
                                   <div className="flex items-center gap-2 text-[10px] text-slate-400">
                                     {l.duration_label && (
                                       <span className="inline-flex items-center gap-1">
