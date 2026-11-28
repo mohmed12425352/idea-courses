@@ -96,6 +96,7 @@ export function ShieldedYouTubePlayer({
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<any>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const isBunny = videoId.startsWith("bunny:");
   const isPlaylist = videoId.startsWith("list:");
@@ -441,6 +442,20 @@ export function ShieldedYouTubePlayer({
   };
 
   const togglePlay = () => {
+    if (useFallback && fallbackUrl) {
+      const v = videoRef.current;
+      if (!v) return;
+      if (v.paused || v.ended) {
+        void v.play();
+        setPlaying(true);
+      } else {
+        v.pause();
+        setPlaying(false);
+      }
+      bumpControls();
+      return;
+    }
+
     const p = playerRef.current;
     if (!p || !ready) return;
     setYtError(null);
@@ -461,11 +476,21 @@ export function ShieldedYouTubePlayer({
   };
 
   const seekTo = (nextSec: number) => {
-    const p = playerRef.current;
-    if (!p || !ready) return;
     const clamped = Math.max(0, Math.min(duration || 0, nextSec));
     setCurrentTime(clamped);
     setEnded(false);
+
+    if (useFallback && fallbackUrl) {
+      const v = videoRef.current;
+      if (v) {
+        v.currentTime = clamped;
+      }
+      bumpControls();
+      return;
+    }
+
+    const p = playerRef.current;
+    if (!p || !ready) return;
     p.seekTo(clamped, true);
     bumpControls();
   };
@@ -474,12 +499,30 @@ export function ShieldedYouTubePlayer({
     const rates = [0.75, 1, 1.25, 1.5, 2];
     const next = rates[(rates.indexOf(speed) + 1) % rates.length];
     setSpeed(next);
+
+    if (useFallback && fallbackUrl) {
+      const v = videoRef.current;
+      if (v) {
+        v.playbackRate = next;
+      }
+      return;
+    }
+
     try {
       playerRef.current?.setPlaybackRate?.(next);
     } catch {}
   };
 
   const toggleMute = () => {
+    if (useFallback && fallbackUrl) {
+      const v = videoRef.current;
+      if (v) {
+        v.muted = !muted;
+        setMuted(!muted);
+      }
+      return;
+    }
+
     const p = playerRef.current;
     if (!p) return;
     if (muted) {
@@ -493,16 +536,33 @@ export function ShieldedYouTubePlayer({
 
   const changeVolume = (val: number) => {
     setVolume(val);
+    if (useFallback && fallbackUrl) {
+      const v = videoRef.current;
+      if (v) {
+        v.volume = val / 100;
+        if (val === 0) {
+          v.muted = true;
+          setMuted(true);
+        } else if (muted) {
+          v.muted = false;
+          setMuted(false);
+        }
+      }
+      return;
+    }
+
     const p = playerRef.current;
     if (!p) return;
-    p.setVolume?.(val);
-    if (val === 0) {
-      p.mute?.();
-      setMuted(true);
-    } else if (muted) {
-      p.unMute?.();
-      setMuted(false);
-    }
+    try {
+      p.setVolume?.(val);
+      if (val === 0) {
+        p.mute?.();
+        setMuted(true);
+      } else if (muted) {
+        p.unMute?.();
+        setMuted(false);
+      }
+    } catch {}
   };
 
   const toggleFs = async () => {
@@ -648,18 +708,48 @@ export function ShieldedYouTubePlayer({
         {useFallback && fallbackUrl ? (
           <div className="absolute inset-0 z-10 w-full h-full bg-black">
             <video
+              ref={videoRef}
               key={fallbackUrl}
               src={fallbackUrl}
-              controls
               controlsList="nodownload"
               onContextMenu={(e) => e.preventDefault()}
-              className="w-full h-full object-contain bg-black"
+              className="w-full h-full object-contain bg-black pointer-events-none"
               autoPlay
               playsInline
-              onEnded={() => onEndedRef.current?.()}
+              onLoadedMetadata={(e: any) => {
+                const dur = e.target.duration;
+                if (dur && Number.isFinite(dur)) setDuration(dur);
+                setReady(true);
+                setBuffering(false);
+                if (currentTime > 5) {
+                  e.target.currentTime = currentTime;
+                }
+              }}
+              onPlay={() => {
+                setPlaying(true);
+                setBuffering(false);
+                setEnded(false);
+              }}
+              onPause={() => {
+                setPlaying(false);
+              }}
+              onWaiting={() => {
+                setBuffering(true);
+              }}
+              onPlaying={() => {
+                setBuffering(false);
+                setPlaying(true);
+              }}
+              onEnded={() => {
+                setPlaying(false);
+                setEnded(true);
+                onEndedRef.current?.();
+              }}
               onTimeUpdate={(e: any) => {
                 const ct = e.target.currentTime;
                 const dur = e.target.duration;
+                if (ct !== undefined) setCurrentTime(ct);
+                if (dur && Number.isFinite(dur)) setDuration(dur);
                 if (ct && dur) {
                   onProgressRef.current?.({
                     position: ct,
