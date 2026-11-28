@@ -431,6 +431,7 @@ async function bootstrap() {
   // Local & Cloud Installer Downloads
   app.get("/api/public/desktop-download", (_req, res) => {
     const candidates = [
+      path.resolve(SERVER_ROOT, "../Ready-Installers/Idea-Courses-Setup-v2.exe"),
       path.resolve(SERVER_ROOT, "../Ready-Installers/Idea-Courses-Desktop-v2.exe"),
       path.resolve(SERVER_ROOT, "../Ready-Installers/Idea-Courses-Desktop.exe"),
       path.resolve(SERVER_ROOT, "./public-downloads/Idea-Courses-Desktop.exe"),
