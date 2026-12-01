@@ -429,7 +429,13 @@ async function bootstrap() {
   });
 
   // Local & Cloud Installer Downloads
-  app.get("/api/public/desktop-download", (_req, res) => {
+  app.get("/api/public/desktop-download", (req, res) => {
+    const requestedOs = String(req.query.os || "").toLowerCase();
+    if (requestedOs === "mac" || requestedOs === "darwin" || requestedOs === "macos") {
+      res.redirect(302, "/api/public/mac-download");
+      return;
+    }
+
     const r2DownloadUrl = "https://pub-a3a943009b264de6b6a58d1de46ca335.r2.dev/installers/Idea-Courses-Setup-v2.exe";
 
     const candidates = [
@@ -450,6 +456,24 @@ async function bootstrap() {
 
     // On cloud deployment (Railway), redirect to Cloudflare R2 CDN download directly!
     res.redirect(302, r2DownloadUrl);
+  });
+
+  app.get("/api/public/mac-download", (_req, res) => {
+    const r2MacUrl = "https://pub-a3a943009b264de6b6a58d1de46ca335.r2.dev/installers/Idea-Courses-Mac-v2.dmg";
+    const candidates = [
+      path.resolve(SERVER_ROOT, "../Ready-Installers/Idea-Courses-Mac-v2.dmg"),
+      path.resolve(SERVER_ROOT, "./public-downloads/Idea-Courses-Mac-v2.dmg"),
+      path.resolve(process.cwd(), "./public-downloads/Idea-Courses-Mac-v2.dmg"),
+      path.resolve(process.cwd(), "./dist/public-downloads/Idea-Courses-Mac-v2.dmg"),
+    ];
+    for (const p of candidates) {
+      if (fs.existsSync(p)) {
+        res.setHeader("Content-Disposition", 'attachment; filename="Idea-Courses-Mac-v2.dmg"');
+        res.download(p, "Idea-Courses-Mac-v2.dmg");
+        return;
+      }
+    }
+    res.redirect(302, r2MacUrl);
   });
 
   app.get("/api/public/mobile-download", (_req, res) => {

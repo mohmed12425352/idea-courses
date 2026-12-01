@@ -1,0 +1,14 @@
+{
+  "appTitle": "Idea Courses — بشمهندس ميدو شلبي",
+  "instructorName": "بشمهندس ميدو شلبي (Eng. Medo Shalaby)",
+  "defaultUrls": [
+    "https://apps-backend-production-d2608a9b.up.railway.app",
+    "http://localhost:4500",
+    "http://192.168.1.220:4500"
+  ],
+  "productionUrl": "https://apps-backend-production-d2608a9b.up.railway.app",
+  "whatsappSupport": "https://wa.me/201026533835",
+  "contentProtection": true,
+  "recorderWatchdog": true,
+  "legacyHeaderToken": "50f9e0aa7e5a37399a3d021b"
+}

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idea Courses — بشمهندس ميدو شلبي</title>
+    <link rel="stylesheet" href="./shell.css" />
+  </head>
+  <body>
+    <!-- Top Native Frameless Titlebar -->
+    <header class="titlebar" id="titlebar">
+      <div class="tb-group tb-right">
+        <div class="brand-badge" id="btnHomeBrand" title="الرئيسية — Idea Courses">
+          <img src="../../assets/icon.png" alt="Idea Courses" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">IDEA COURSES</span>
+            <span class="brand-sub">بشمهندس ميدو شلبي</span>
+          </div>
+        </div>
+
+        <div class="tb-divider"></div>
+
+        <div class="nav-cluster no-drag">
+          <button class="icon-btn" id="btnBack" title="رجوع">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="icon-btn" id="btnForward" title="تقدّم">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="icon-btn" id="btnReload" title="تحديث الصفحة">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          </button>
+        </div>
+
+        <nav class="quick-links no-drag">
+          <button class="pill-link" data-route="/">لوحة الطالب</button>
+          <button class="pill-link" data-route="/admin">لوحة المحاضر</button>
+        </nav>
+      </div>
+
+      <!-- Center Security Status Pill -->
+      <div class="tb-center no-drag">
+        <button class="security-pill" id="btnSecurityModal" title="اضغط لعرض تفاصيل الحماية وبصمة الجهاز">
+          <span class="sec-dot" id="secDot"></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span id="secLabel">درع الحماية مفعّل • منع التصوير نشط</span>
+        </button>
+      </div>
+
+      <!-- Left Utility & Window Controls -->
+      <div class="tb-group tb-left no-drag">
+        <button class="tool-btn vault-btn" id="btnVaultDrawer" title="مكتبة الدروس المحمّلة أوفلاين (مشفّرة للجهاز)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>الأوفلاين</span>
+          <span class="vault-count" id="vaultCountBadge">0</span>
+        </button>
+
+        <button class="tool-btn" id="btnStudyPin" title="تثبيت النافذة فوق برامج التصميم (Photoshop / Premiere / CapCut) أثناء التطبيق العملي">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/>
+          </svg>
+          <span class="hide-compact">تثبيت للتطبيق</span>
+        </button>
+
+        <div class="zoom-cluster hide-compact">
+          <button class="icon-btn sm" id="btnZoomOut" title="تصغير العرض">−</button>
+          <button class="zoom-label" id="btnZoomReset" title="إعادة الحجم الافتراضي">100%</button>
+          <button class="icon-btn sm" id="btnZoomIn" title="تكبير العرض">+</button>
+        </div>
+
+        <button class="icon-btn" id="btnSettingsModal" title="إعدادات الاتصال والسيرفر">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <div class="tb-divider"></div>
+
+        <div class="win-controls">
+          <button class="win-btn" id="btnMin" title="تصغير">
+            <svg viewBox="0 0 12 12" width="11" height="11"><rect x="2" y="5.5" width="8" height="1.2" fill="currentColor"/></svg>
+          </button>
+          <button class="win-btn" id="btnMax" title="تكبير / استعادة">
+            <svg viewBox="0 0 12 12" width="11" height="11"><rect x="2" y="2" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+          <button class="win-btn win-close" id="btnClose" title="إغلاق">
+            <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Thin Top Loading Progress Bar -->
+    <div class="loading-bar" id="topLoadingBar"></div>
+
+    <!-- Main Content Stage -->
+    <main class="stage">
+      <!-- Embedded Platform Webview (mounted dynamically once preload path is received) -->
+      <div id="webviewHost" class="webview-host"></div>
+
+      <!-- Startup Splash Screen -->
+      <section class="splash-overlay" id="splashOverlay">
+        <div class="splash-card">
+          <div class="splash-glow"></div>
+          <img src="../../assets/logo.png" alt="Idea Courses" class="splash-logo" />
+          <div class="splash-instructor">التطبيق الرسمي المحمي • بشمهندس ميدو شلبي</div>
+          <div class="splash-progress">
+            <div class="splash-progress-bar" id="splashBar"></div>
+          </div>
+          <div class="splash-status" id="splashStatus">جاري تفعيل درع حماية المحتوى ومنع التصوير...</div>
+          <div class="splash-badges">
+            <span>✓ حماية هاردوير WDA</span>
+            <span>✓ بصمة الجهاز الذكية</span>
+            <span>✓ خزنة أوفلاين مشفّرة</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connection / Offline Recovery Screen -->
+      <section class="offline-screen hidden" id="offlineScreen">
+        <div class="offline-card">
+          <div class="offline-icon">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+          </div>
+          <h2>تعذّر الاتصال بسيرفر المنصة حالياً</h2>
+          <p id="offlineDesc">
+            تأكد من اتصالك بالإنترنت أو من تشغيل سيرفر المنصة. يمكنك أيضاً فتح <strong>مكتبة الدروس المحمّلة أوفلاين</strong> ومشاهدتها فوراً بدون إنترنت!
+          </p>
+          <div class="offline-url-chip" id="offlineTargetUrl">http://localhost:5173</div>
+          <div class="offline-actions">
+            <button class="btn-primary" id="btnRetryConnect">إعادة الاتصال الآن</button>
+            <button class="btn-gold" id="btnOpenOfflineFromError">فتح مكتبة الأوفلاين (بدون إنترنت)</button>
+            <button class="btn-secondary hidden" id="btnAutoStartServer">تشغيل السيرفر المحلي تلقائياً</button>
+            <button class="btn-ghost" id="btnChangeUrlFromError">إعدادات الرابط</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offline Encrypted Vault Drawer + Built-in Standalone Cinema Player -->
+      <aside class="drawer-backdrop hidden" id="vaultBackdrop">
+        <div class="vault-drawer">
+          <div class="drawer-header">
+            <div>
+              <h3>خزنة الدروس الأوفلاين المشفّرة</h3>
+              <p>تعمل بدون إنترنت ومشفّرة بـ AES-256-GCM لبصمة جهازك فقط</p>
+            </div>
+            <button class="icon-btn" id="btnCloseVault">✕</button>
+          </div>
+
+          <!-- Standalone Offline Cinema Player (when watching from vault) -->
+          <div class="vault-player-box hidden" id="vaultPlayerBox">
+            <div class="vault-player-head">
+              <span id="vaultPlayingTitle">جاري التشغيل أوفلاين</span>
+              <div class="vault-player-controls">
+                <select id="vaultSpeedSelect" class="speed-select" title="سرعة التشغيل">
+                  <option value="0.75">0.75x</option>
+                  <option value="1" selected>1x عادي</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2x</option>
+                </select>
+                <button class="btn-ghost sm" id="btnCloseVaultPlayer">إغلاق المشغّل</button>
+              </div>
+            </div>
+            <div class="vault-video-wrap" id="vaultVideoWrap">
+              <video id="vaultVideoEl" controls controlsList="nodownload noremoteplayback" disablePictureInPicture></video>
+              <div class="vault-watermark" id="vaultWatermark">Idea Courses • Offline Protected</div>
+            </div>
+          </div>
+
+          <!-- Active Download Progress Banner -->
+          <div class="vault-dl-progress hidden" id="vaultProgressBanner">
+            <div class="vault-dl-top">
+              <span id="vaultProgressTitle">جاري تشفير وتحميل الدرس...</span>
+              <span id="vaultProgressPct">0%</span>
+            </div>
+            <div class="vault-dl-track">
+              <div class="vault-dl-fill" id="vaultProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="vault-list" id="vaultListContainer"></div>
+        </div>
+      </aside>
+
+      <!-- Security & Hardware Fingerprint Modal -->
+      <div class="modal-backdrop hidden" id="securityModal">
+        <div class="modal-card">
+          <div class="drawer-header">
+            <div>
+              <h3>مركز الحماية وبصمة الجهاز</h3>
+              <p>تطبيق Idea Courses المحمي — بشمهندس ميدو شلبي (الإصدار 2.0)</p>
+            </div>
+            <button class="icon-btn" id="btnCloseSecurityModal">✕</button>
+          </div>
+          <div class="sec-grid">
+            <div class="sec-item">
+              <span class="sec-item-title">حماية الشاشة الهاردوير (Windows WDA)</span>
+              <span class="sec-badge ok">مفعّلة — شاشة سوداء للتصوير</span>
+            </div>
+            <div class="sec-item">
+              <span class="sec-item-title">رادار برامج التسجيل المباشر</span>
+              <span class="sec-badge ok" id="secModalRadarState">آمن • يفحص تلقائياً</span>
+            </div>
+            <div class="sec-item">
+              <span class="sec-item-title">بصمة الهاردوير الفريدة (Device ID)</span>
+              <code class="hw-code" id="secModalHwId">desktop_hw_...</code>
+            </div>
+            <div class="sec-item">
+              <span class="sec-item-title">مواصفات الجهاز الموثّق</span>
+              <span class="sec-meta" id="secModalPcMeta">—</span>
+            </div>
+            <div class="sec-item">
+              <span class="sec-item-title">عدد عمليات الفحص الأمني في الجلسة</span>
+              <span class="sec-meta" id="secModalScanCount">0</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" id="btnScanNow">إجراء فحص أمني فوري</button>
+            <button class="btn-primary" id="btnOkSecurityModal">تم</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Server / Connection Settings Modal -->
+      <div class="modal-backdrop hidden" id="settingsModal">
+        <div class="modal-card">
+          <div class="drawer-header">
+            <div>
+              <h3>إعدادات الاتصال بالمنصة</h3>
+              <p>يمكنك الربط بالسيرفر المحلي أو الدومين الرسمي للمنصة</p>
+            </div>
+            <button class="icon-btn" id="btnCloseSettingsModal">✕</button>
+          </div>
+          <div class="form-group">
+            <label for="inputPlatformUrl">رابط منصة Idea Courses</label>
+            <input type="url" id="inputPlatformUrl" dir="ltr" placeholder="http://localhost:5173" />
+            <div class="preset-chips">
+              <button class="chip-btn" data-preset="https://apps-backend-production-d2608a9b.up.railway.app">السيرفر السحابي الدائم (Railway ☁️)</button>
+              <button class="chip-btn" data-preset="http://localhost:4500">السيرفر المحلي (4500)</button>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" id="btnAutoDetectServer">اكتشاف تلقائي للسيرفر</button>
+            <button class="btn-primary" id="btnSavePlatformUrl">حفظ والاتصال</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL-SCREEN RED ANTI-RECORDING LOCKOUT SHIELD -->
+      <section class="lockout-shield hidden" id="lockoutShield">
+        <div class="lockout-card">
+          <div class="lockout-pulse">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <h2>تم إيقاف التشغيل مؤقتاً لحماية المحتوى</h2>
+          <p>
+            اكتشف درع الحماية وجود برنامج لتصوير أو تسجيل الشاشة يعمل في الخلفية. جميع محتويات منصة
+            <strong>Idea Courses — بشمهندس ميدو شلبي</strong> محمية ضد التصوير والنسخ.
+          </p>
+          <div class="detected-box">
+            <span>البرنامج المكتشف حالياً:</span>
+            <strong id="detectedRecorderNames">OBS Studio</strong>
+          </div>
+          <p class="lockout-hint">
+            يرجى إغلاق برنامج التسجيل تماماً، وسيعود الفيديو للعمل تلقائياً خلال ثوانٍ بدون الحاجة لإعادة تشغيل التطبيق.
+          </p>
+          <button class="btn-primary" id="btnRecheckLockout">أغلقت البرنامج — افحص الآن</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./shell.js"></script>
+  </body>
+</html>

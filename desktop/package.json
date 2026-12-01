@@ -1,0 +1,76 @@
+{
+  "name": "idea-courses-medo-shalaby-desktop",
+  "version": "2.0.0",
+  "description": "Idea Courses — Official Protected Desktop Application of Eng. Medo Shalaby",
+  "author": "Idea Courses • بشمهندس ميدو شلبي",
+  "license": "PROPRIETARY",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist:portable": "electron-builder --win portable",
+    "dist:installer": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg --universal",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "eg.ideacourses.medoshalaby.apps.desktop",
+    "productName": "Idea Courses - Eng Medo Shalaby",
+    "copyright": "Copyright © 2026 Idea Courses — بشمهندس ميدو شلبي",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "config.json",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": true,
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Idea Courses - Eng Medo Shalaby.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Idea Courses - بشمهندس ميدو شلبي",
+      "artifactName": "Idea Courses Setup - Eng Medo Shalaby.exe"
+    },
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "artifactName": "Idea-Courses-Mac-v2.dmg",
+      "title": "Idea Courses - Eng Medo Shalaby"
+    }
+  }
+}
